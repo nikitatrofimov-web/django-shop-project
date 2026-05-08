@@ -1,0 +1,28 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+    Users List
+{% endblock %}
+
+{% block body %}
+    <h1>Список пользователей</h1>
+    
+    {% if users %}
+        <ul>
+            {% for u in users %}
+                <li>
+                    <a href="{% url 'myauth:user_detail' pk=u.pk %}">
+                        {{ u.username }}
+                    </a>
+                    {% if u.is_staff %}
+                        <span style="color: #d9534f;">(Staff)</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Пользователей пока нет.</p>
+    {% endif %}
+
+    <p><a href="{% url 'myauth:about_me' %}">Вернуться в мой профиль</a></p>
+{% endblock %}

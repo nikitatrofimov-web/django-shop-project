@@ -1,0 +1,22 @@
+[project]
+name = "mysite"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "ntrof",email = "ntrofimov2002@gmail.com"}
+]
+requires-python = "^3.12"
+dependencies = [
+    "django (>=6.0.5,<7.0.0)",
+    "djangorestframework (>=3.17.1,<4.0.0)",
+    "django-filter (>=25.2,<26.0)",
+    "ta (>=0.11.0,<0.12.0)",
+    "ccxt (>=4.5.52,<5.0.0)",
+    "pandas (>=3.0.2,<4.0.0)",
+    "django-environ (>=0.13.0,<0.14.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

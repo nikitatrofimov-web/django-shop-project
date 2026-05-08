@@ -1,0 +1,20 @@
+{% extends 'myauth/base.html' %}
+
+{% block body %}
+    <h1>Профиль: {{ user_info.username }}</h1>
+
+    {% if user_info.profile.avatar %}
+        <img src="{{ user_info.profile.avatar.url }}" width="150">
+    {% else %}
+        <p>Аватара нет.</p>
+    {% endif %}
+
+    <p>Bio: {{ user_info.profile.bio|default:"Пусто" }}</p>
+
+    {% if user.is_staff %}
+        <hr>
+        <a href="{% url 'myauth:user_update' pk=user_info.profile.pk %}">
+            Редактировать профиль (Админ-доступ)
+        </a>
+    {% endif %}
+{% endblock %}

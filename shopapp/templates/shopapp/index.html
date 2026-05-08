@@ -1,0 +1,24 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}{{ shop_name|title }} - Главная{% endblock %}
+
+{% block content %}
+    <h2>{{ products|length }} товаров в наличии</h2>
+    
+    <ul>
+    {% for product in products %}
+        <li>
+            {{ product.name|upper }} - {{ product.price|floatformat:2 }} руб.
+            {% if product.in_stock %}
+                <strong>В наличии</strong>
+            {% else %}
+                <em>Нет в наличии</em>
+            {% endif %}
+        </li>
+    {% empty %}
+        <p>Товары отсутствуют.</p>
+    {% endfor %}
+    </ul>
+    
+    <p>Общее количество: {{ total_items }}</p>
+{% endblock %}

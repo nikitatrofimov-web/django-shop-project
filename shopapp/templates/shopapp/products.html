@@ -1,0 +1,59 @@
+{% extends "shopapp/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Products list" %}{% endblock %}
+
+{% block content %}
+<h2>{% translate "Products list" %}</h2>
+
+{% if perms.shopapp.add_product %}
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'shopapp:product_create' %}" class="btn btn-primary">
+            {% translate "+ Create new product" %}
+        </a>
+    </div>
+{% endif %}
+
+<div class="product-count" style="margin-bottom: 15px; color: #555;">
+    {% blocktranslate count counter=products|length %}
+    There is {{ counter }} product in the catalog.
+    {% plural %}
+    There are {{ counter }} products in the catalog.
+    {% endblocktranslate %}
+</div>
+
+<ul>
+    {% for product in products %}
+        <li>
+            <strong>{{ product.name }}</strong>
+
+
+
+            {% translate "Description" %}: {{ product.description }}
+
+
+            {% translate "Price" %}: {{ product.price }} ₽
+
+
+            {% translate "Discount" %}: {{ product.discount }} %
+
+
+            {% translate "Archived" %}:
+            {% if product.archived %}
+                {% translate "Yes" %}
+            {% else %}
+                {% translate "No" %}
+            {% endif %}
+
+            {% if perms.shopapp.change_product %}
+
+
+                <a href="{% url 'shopapp:product_update' pk=product.pk %}">{% translate "Edit" %}</a>
+            {% endif %}
+        </li>
+        <hr>
+    {% empty %}
+        <li>{% translate "No products available yet" %}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

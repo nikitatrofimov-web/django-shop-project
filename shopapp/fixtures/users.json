@@ -1,0 +1,24 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$reu2xvK5bwskv4MBcDVOoB$rETDIiRZr3Npxoh5KJmkPhZ0zdj9jnsghPeWMCHT510=",
+    "last_login": "2026-01-22T20:54:47.528Z",
+    "is_superuser": true,
+    "username": "NIKITA",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-01-22T20:54:14.797Z",
+    "groups": [
+      1
+    ],
+    "user_permissions": [
+      4
+    ]
+  }
+}
+]

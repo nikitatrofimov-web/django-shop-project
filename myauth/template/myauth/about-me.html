@@ -1,0 +1,25 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}About me{% endblock %}
+
+{% block body %}
+    <h1>Мой профиль: {{ user.username }}</h1>
+
+    <div style="margin-bottom: 20px;">
+        <h3>Текущий аватар:</h3>
+        {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}" alt="Avatar" style="max-width: 200px; display: block;">
+        {% else %}
+            <p>Аватарки в профиле пользователя нет.</p>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    <h3>Редактировать профиль</h3>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить изменения</button>
+    </form>
+{% endblock %}
